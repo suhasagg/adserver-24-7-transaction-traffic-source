@@ -255,3 +255,83 @@ Independent proposed adaptations; no live Meta integration, official affiliation
 **Expected outputs, failure handling and validation:** No actual Meta fraud detection result, benchmark or certification.
 
 Official references: [Meta Marketing API](https://developers.facebook.com/docs/marketing-api/) · [Graph API](https://developers.facebook.com/docs/graph-api/overview/) · [Meta developer documentation](https://developers.facebook.com/docs/).
+
+## Netflix engineering — repository-specific visual gallery
+
+**Streaming advertising measurement integrity.** Historical Archway document proposes ad impression audit commitments and incentives. This is a modernization concept, not verified fraud detector or deployed Netflix integration.
+
+Independent proposed adaptations inspired by public engineering writing; no private Netflix access, deployed integration, certification or measured results. Examples use fictional or appropriately licensed data.
+
+### 01. Ad delivery event evidence
+
+![adserver-24-7-transaction-traffic-source: Ad delivery event evidence](docs/graphics/netflix/01-ad-delivery-event-evidence.svg)
+
+**Concept and step-by-step architecture:** Correlate synthetic ad serving context with playback event using explicit scoped key, validate timestamps and permitted fields, aggregate before review.
+
+**Diagram reading guide:** Fictional served-ad record → Reviewed correlation key; Fictional playback event → Reviewed correlation key; Reviewed correlation key → Validated aggregate batch; Validated aggregate batch → Audit evidence. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Implement new off-chain collector and join service around historical audit concept; preserve source IDs and never commit raw user details.
+
+**Expected outputs, failure handling and validation:** Missing join remains unresolved; correlation does not prove impression validity.
+
+### 02. Live break burst ingestion
+
+![adserver-24-7-transaction-traffic-source: Live break burst ingestion](docs/graphics/netflix/02-live-break-burst-ingestion.svg)
+
+**Concept and step-by-step architecture:** Partition authorized events by stable batch key, apply admission/backpressure, validate and deduplicate, record durable batch state before acknowledging.
+
+**Diagram reading guide:** Synthetic event burst → Bounded queue; Bounded queue → Partitioned validation; Partitioned validation → Deduplicated aggregate; Deduplicated aggregate → Durable batch status. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Add new event processing and idempotency store; historical blockchain document does not implement this pipeline.
+
+**Expected outputs, failure handling and validation:** Test overload, repeated delivery and partial batch; no measured Netflix throughput.
+
+### 03. Minimal digest commitment
+
+![adserver-24-7-transaction-traffic-source: Minimal digest commitment](docs/graphics/netflix/03-minimal-digest-commitment.svg)
+
+**Concept and step-by-step architecture:** Canonicalize aggregate batch, hash payload, verify commitment receipt and compare independently retained permitted evidence later. Keep personal data off immutable storage.
+
+**Diagram reading guide:** Validated aggregate → Canonical serialization; Canonical serialization → Batch hash; Batch hash → Commitment receipt; Commitment receipt → Independent verification. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Adapt Archway commitment idea only after privacy review; implement canonical digest and receipt verification separately.
+
+**Expected outputs, failure handling and validation:** Digest confirms commitment, not truth of original events; test altered payload.
+
+### 04. Discrepancy hypothesis fan-out
+
+![adserver-24-7-transaction-traffic-source: Discrepancy hypothesis fan-out](docs/graphics/netflix/04-discrepancy-hypothesis-fan-out.svg)
+
+**Concept and step-by-step architecture:** Compare competing explanations using independently validated evidence and report contradictions. Human reviewer decides disposition.
+
+**Diagram reading guide:** Flagged batch → Reporting lag; Flagged batch → Duplicate event evidence; Flagged batch → Missing serving context; Reporting lag → Human investigation; Duplicate event evidence → Human investigation; Missing serving context → Human investigation. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Add deterministic discrepancy rules and proposed graph-based evidence retrieval to separate off-chain service.
+
+**Expected outputs, failure handling and validation:** No unsupported fraud verdict; test benign delays and false positives.
+
+### 05. Measurement reconciliation review
+
+![adserver-24-7-transaction-traffic-source: Measurement reconciliation review](docs/graphics/netflix/05-measurement-reconciliation-review.svg)
+
+**Concept and step-by-step architecture:** Reconcile compatible definitions and time windows; preserve unknown events and unmatched records instead of filling missing totals.
+
+**Diagram reading guide:** Permitted impression aggregates → Align windows and units; Independent delivery summary → Align windows and units; Align windows and units → Compare totals; Compare totals → Review record. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Introduce mock streaming ad measurement adapter and reconciliation ledger; keep reward economics separate from measurement.
+
+**Expected outputs, failure handling and validation:** No private Netflix reporting API or actual billing data assumed.
+
+### 06. Integrity threat evaluation
+
+![adserver-24-7-transaction-traffic-source: Integrity threat evaluation](docs/graphics/netflix/06-integrity-threat-evaluation.svg)
+
+**Concept and step-by-step architecture:** Test duplicate/replayed batches, valid-looking commitments from fabricated inputs, and privacy exposure independently. Require independent validation before audit acceptance.
+
+**Diagram reading guide:** Synthetic batches → Replay and tamper tests; Synthetic batches → Fabricated-source tests; Synthetic batches → Privacy checks; Replay and tamper tests → Audit verdict; Fabricated-source tests → Audit verdict; Privacy checks → Audit verdict. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Create test harness for proposed validator; historical token incentives require separate governance and economic review.
+
+**Expected outputs, failure handling and validation:** No blockchain fraud-prevention guarantee or token returns; report residual risks.
+
+Public inspiration: [Netflix Technology Blog](https://netflixtechblog.com/behind-the-scenes-evolving-netflixs-ads-event-pipeline-for-live-part-ii-826ebf9ad9fb). The diagrams are independent application proposals, not a reproduction of Netflix's architecture.

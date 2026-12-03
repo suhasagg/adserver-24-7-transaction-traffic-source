@@ -2,34 +2,86 @@ This document outlines a blockchain-based smart contract model for managing digi
 
 https://docs.google.com/document/d/1qtddG4z1mlgaL8kXerpEXQbRntVqfoVYtBAvWK6aqtQ/edit?usp=sharing
 
-## Google Ads modernization — conceptual visual gallery
+## Google Ads engineering — repository-specific visual design gallery
 
-The following diagrams propose an independent modernization of this historical advertising project. They are **not** descriptions of implemented Google Ads connectors, GraphRAG functionality, deployed services or measured results. Existing code is unchanged.
+Ad traffic integrity and evidence review. Historical document proposes an Archway-based impression audit and token incentives. Proposed Google Ads connection is read-only aggregate reconciliation, not verified fraud prevention. These ten diagrams describe independent conceptual proposals; they do not claim Google integration, deployment, measured results or affiliation.
 
-### Proposed modernization architecture
+### 01. Traffic evidence architecture
 
-![Proposed modernization architecture](docs/graphics/google-ads/01-system-architecture.svg)
+![adserver-24-7-transaction-traffic-source: Traffic evidence architecture](docs/graphics/google-ads/01-system-architecture.svg)
 
-### Proposed relationship graph
+**Concept and architecture.** Prefer off-chain raw event handling; an immutable digest proves commitment, not event truth.
 
-![Proposed relationship graph](docs/graphics/google-ads/02-knowledge-graph.svg)
+**How to read it.** Read the ordered stages from left to right; preserve evidence and state. Components: Authorized impression batch; Off-chain validation; Aggregate digest; Audit record; Independent reconciliation.
 
-### Data ingestion and processing
+### 02. Traffic relationship graph
 
-![Data ingestion and processing](docs/graphics/google-ads/03-data-pipeline.svg)
+![adserver-24-7-transaction-traffic-source: Traffic relationship graph](docs/graphics/google-ads/02-knowledge-graph.svg)
 
-### Offline evaluation and reliability
+**Concept and architecture.** Proposed graph models batch-level relationships and anomaly evidence without publishing user identifiers.
 
-![Offline evaluation and reliability](docs/graphics/google-ads/04-evaluation.svg)
+**How to read it.** Nodes are domain components; arrows identify proposed dependencies or associations. Components: Impression batch; Publisher; Placement; Integrity signal; Audit digest; Review case.
 
-### Privacy and governance
+### 03. Traffic anomaly review
 
-![Privacy and governance](docs/graphics/google-ads/05-governance.svg)
+![adserver-24-7-transaction-traffic-source: Traffic anomaly review](docs/graphics/google-ads/03-data-pipeline.svg)
 
-### Advertising use-case walkthrough
+**Concept and architecture.** Multiple signals support review; anomalies are not automatic proof of fraud.
 
-![Advertising use-case walkthrough](docs/graphics/google-ads/06-use-case.svg)
+**How to read it.** Branches show distinct inputs or analyses that converge for a checked result. Components: Flagged batch; Volume inconsistency; Timing anomaly; Publisher evidence; Human investigation.
 
-### Google Cloud target architecture
+### 04. Commitment lifecycle
 
-![Google Cloud target architecture](docs/graphics/google-ads/07-cloud-deployment.svg)
+![adserver-24-7-transaction-traffic-source: Commitment lifecycle](docs/graphics/google-ads/04-evaluation.svg)
+
+**Concept and architecture.** Separate off-chain validation from on-chain commitments; never commit raw personal data.
+
+**How to read it.** Read the ordered stages from left to right; preserve evidence and state. Components: Receive events; Validate and aggregate; Commit digest; Verify receipt; Reconcile later.
+
+### 05. Integrity threat matrix
+
+![adserver-24-7-transaction-traffic-source: Integrity threat matrix](docs/graphics/google-ads/05-governance.svg)
+
+**Concept and architecture.** Tamper evidence does not prevent fabricated inputs or incentive gaming.
+
+**How to read it.** Compare separate criteria; cells are not measurements. Components: Duplicate event; Fabricated event; Replay; Sybil incentive abuse; Missing evidence; False-positive risk.
+
+### 06. Google reporting reconciliation
+
+![adserver-24-7-transaction-traffic-source: Google reporting reconciliation](docs/graphics/google-ads/06-use-case.svg)
+
+**Concept and architecture.** Use permitted aggregate reports only; no Google internal invalid traffic signals assumed.
+
+**How to read it.** Sources are separated from mapping and analysis outputs. Components: Ads aggregate traffic report; Authorized publisher totals; Off-chain audit records; Metric and time mapping; Batch discrepancy review; Cited report.
+
+### 07. Incentive controls
+
+![adserver-24-7-transaction-traffic-source: Incentive controls](docs/graphics/google-ads/07-cloud-deployment.svg)
+
+**Concept and architecture.** Rewards require abuse controls and independent validation; no staking return claims.
+
+**How to read it.** Nodes are domain components; arrows identify proposed dependencies or associations. Components: Reward proposal; Validated batch; Independent review; Rate cap; Dispute record; Settlement policy.
+
+### 08. Duplicate detection pipeline
+
+![adserver-24-7-transaction-traffic-source: Duplicate detection pipeline](docs/graphics/google-ads/08-domain-scenario.svg)
+
+**Concept and architecture.** Idempotency reduces duplicate settlement; does not establish impression authenticity.
+
+**How to read it.** Read the ordered stages from left to right; preserve evidence and state. Components: Stable batch identifier; Check replay store; Verify digest; Reconcile totals; Review exception.
+
+### 09. Discrepancy case example
+
+![adserver-24-7-transaction-traffic-source: Discrepancy case example](docs/graphics/google-ads/09-domain-controls.svg)
+
+**Concept and architecture.** Synthetic discrepancy may have multiple explanations; avoid unsupported fraud verdicts.
+
+**How to read it.** Branches show distinct inputs or analyses that converge for a checked result. Components: Publisher report mismatch; Check reporting delay; Check batch replay; Evidence-backed disposition.
+
+### 10. Traffic integrity validation
+
+![adserver-24-7-transaction-traffic-source: Traffic integrity validation](docs/graphics/google-ads/10-domain-validation.svg)
+
+**Concept and architecture.** Test synthetic cases and document residual risks; no Google certification or measured results.
+
+**How to read it.** Compare separate criteria; cells are not measurements. Components: Replay rejection; Digest verification; False-positive rate; Data minimization; Reconciliation accuracy; Dispute handling.

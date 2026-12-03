@@ -152,3 +152,106 @@ Google integration references: [Google Ads reporting](https://developers.google.
 
 **Outputs, failure handling and validation:** Define acceptance criteria and residual risks; no actual traffic-fraud detection result, certification or deployment is claimed.
 
+## Meta / Facebook engineering — repository-specific visual gallery
+
+**Ad traffic integrity and Meta aggregate reconciliation.** Historical document proposes Archway-based impression audit commitments and token incentives. Proposed extension adds off-chain validation and batch-level evidence; no verified fraud detector or live Meta integration is assumed.
+
+Independent proposed adaptations; no live Meta integration, official affiliation, internal architecture or measured outcomes claimed. Validate API version, app review, permissions and platform terms before implementing.
+
+### 01. Off-chain traffic evidence pipeline
+
+![adserver-24-7-transaction-traffic-source: Off-chain traffic evidence pipeline](docs/graphics/meta-facebook/01-off-chain-traffic-evidence-pipeline.svg)
+
+**Concept and step-by-step workflow:** Validate authorized batch schema and IDs off-chain, aggregate permitted counts, hash canonical batch and verify commitment receipt before reconciliation.
+
+**Diagram reading guide:** Authorized impression batch → Validate and deduplicate → Canonical aggregate digest → Commitment receipt → Independent review. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Adapt historical audit concept with new collector/validator and minimal commitment contract; keep raw personal data off-chain.
+
+**Expected outputs, failure handling and validation:** Digest proves commitment, not event truth; test tampering and replay.
+
+### 02. Publisher placement integrity graph
+
+![adserver-24-7-transaction-traffic-source: Publisher placement integrity graph](docs/graphics/meta-facebook/02-publisher-placement-integrity-graph.svg)
+
+**Concept and step-by-step workflow:** Link batches and placements to independent anomaly evidence and digest; track timestamps and review decisions at aggregate grain.
+
+**Diagram reading guide:** Impression batch → Publisher; Impression batch → Placement; Impression batch → Integrity signal; Impression batch → Commitment digest; Integrity signal → Review case. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Implement proposed graph schema and retrieval service around historical document; no existing graph code claimed.
+
+**Expected outputs, failure handling and validation:** Reject orphan/cross-scope records; no individual device fingerprint or raw ID export.
+
+### 03. Traffic anomaly hypothesis review
+
+![adserver-24-7-transaction-traffic-source: Traffic anomaly hypothesis review](docs/graphics/meta-facebook/03-traffic-anomaly-hypothesis-review.svg)
+
+**Concept and step-by-step workflow:** Compare multiple permitted aggregate signals, preserve contradictory evidence and escalate discrepancy for independent review.
+
+**Diagram reading guide:** Flagged batch → Volume discrepancy; Flagged batch → Timing anomaly; Flagged batch → Publisher evidence; Volume discrepancy → Human investigation; Timing anomaly → Human investigation; Publisher evidence → Human investigation. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Implement proposed deterministic anomaly checks and evidence retrieval, not a claim of Meta internal invalid-traffic access.
+
+**Expected outputs, failure handling and validation:** A discrepancy is not fraud proof; test reporting delay and false positives.
+
+### 04. Audit commitment lifecycle
+
+![adserver-24-7-transaction-traffic-source: Audit commitment lifecycle](docs/graphics/meta-facebook/04-audit-commitment-lifecycle.svg)
+
+**Concept and step-by-step workflow:** Separate off-chain validation from immutable commitment; verify receipt and stable canonicalization, retain minimal evidence for later disputes.
+
+**Diagram reading guide:** Receive batch → Validate off-chain → Hash canonical payload → Verify receipt → Reconcile later. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Extend historical on-chain concept with idempotent batch IDs and privacy review; no personal data committed.
+
+**Expected outputs, failure handling and validation:** Test duplicate commitment and changed payload; immutable record cannot validate fabricated inputs.
+
+### 05. Meta reporting reconciliation
+
+![adserver-24-7-transaction-traffic-source: Meta reporting reconciliation](docs/graphics/meta-facebook/05-meta-reporting-reconciliation.svg)
+
+**Concept and step-by-step workflow:** Read only allowed Meta aggregate metrics, reconcile definitions and dates with publisher totals and off-chain commitments, investigate difference.
+
+**Diagram reading guide:** Permitted ad report → Authorized publisher totals → Align reporting windows → Compare aggregate discrepancy → Review. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Add proposed Marketing Insights read adapter and explicit mapping; no private impression or invalid traffic data assumed.
+
+**Expected outputs, failure handling and validation:** Different attribution/metric grain can explain mismatch; no automatic fraud verdict.
+
+### 06. Incentive governance graph
+
+![adserver-24-7-transaction-traffic-source: Incentive governance graph](docs/graphics/meta-facebook/06-incentive-governance-graph.svg)
+
+**Concept and step-by-step workflow:** Require independently validated evidence and abuse limits before reward review, preserve dispute and settlement policy; separate integrity from economic incentive.
+
+**Diagram reading guide:** Reward proposal → Validated batch; Validated batch → Independent reviewer; Reward proposal → Rate cap; Independent reviewer → Dispute record; Independent reviewer → Settlement policy. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Adapt historical incentive idea with explicit anti-abuse and human review; financial settlement remains separate unimplemented design.
+
+**Expected outputs, failure handling and validation:** Test collusive/fabricated inputs and duplicate reward; no guaranteed token or staking returns.
+
+### 07. Traffic integrity threat model
+
+![adserver-24-7-transaction-traffic-source: Traffic integrity threat model](docs/graphics/meta-facebook/07-traffic-integrity-threat-model.svg)
+
+**Concept and step-by-step workflow:** Assess integrity at data entry, commitment and review; identify where attacks can create valid-looking hashes from false input.
+
+**Diagram reading guide:** Independent dimensions: Fabricated event; Duplicate batch; Replay; Collusion; Reporting lag; False-positive risk. No measured values are implied.
+
+**How to adapt the current repository:** Add threat model and synthetic adversarial fixtures to proposed service; independent evidence required.
+
+**Expected outputs, failure handling and validation:** No claim that blockchain prevents fraud; document residual risks.
+
+### 08. Validation and reconciliation tests
+
+![adserver-24-7-transaction-traffic-source: Validation and reconciliation tests](docs/graphics/meta-facebook/08-validation-and-reconciliation-tests.svg)
+
+**Concept and step-by-step workflow:** Use synthetic batches and mock report totals to test canonical hashing, deduplication, alignment and independent review.
+
+**Diagram reading guide:** Independent dimensions: Digest match; Replay refusal; Aggregate accuracy; Data minimization; False positives; Dispute handling. No measured values are implied.
+
+**How to adapt the current repository:** Create new off-chain test harness rather than claim historical proposal is deployed.
+
+**Expected outputs, failure handling and validation:** No actual Meta fraud detection result, benchmark or certification.
+
+Official references: [Meta Marketing API](https://developers.facebook.com/docs/marketing-api/) · [Graph API](https://developers.facebook.com/docs/graph-api/overview/) · [Meta developer documentation](https://developers.facebook.com/docs/).
